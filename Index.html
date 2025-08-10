@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion Financière</title>
+  <style>
+    /* Réinitialisation et style global */
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #F5F5F5;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #4A90E2;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      background-color: #357ABD;
+      border-radius: 5px;
+    }
+
+    /* Cartes pour les comptes */
+    .accounts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .account-card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .account-card h3 {
+      margin: 0;
+      color: #4A90E2;
+      font-size: 1.2em;
+    }
+
+    .account-card p {
+      font-size: 1.5em;
+      color: #333;
+      margin: 10px 0 0;
+    }
+
+    /* Bouton ajouter transaction */
+    .add-transaction {
+      display: block;
+      background-color: #4A90E2;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    .add-transaction:hover {
+      background-color: #357ABD;
+    }
+
+    /* Sections de récapitulatif */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .summary-card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+    }
+
+    .summary-card h4 {
+      margin: 0;
+      color: #4A90E2;
+    }
+
+    .summary-card p {
+      margin: 5px 0;
+    }
+
+    /* Paramètres */
+    .settings {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .settings h3 {
+      color: #4A90E2;
+    }
+
+    .settings input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .settings button {
+      background-color: #4A90E2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .settings button:hover {
+      background-color: #357ABD;
+    }
+
+    /* Formulaire de transaction */
+    .transaction-form {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .transaction-form .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 1.2em;
+      cursor: pointer;
+    }
+
+    .transaction-form input, .transaction-form select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .transaction-form button {
+      background-color: #4A90E2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .transaction-form button:hover {
+      background-color: #357ABD;
+    }
+
+    /* Clavier numérique */
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .numpad button {
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #fff;
+      cursor: pointer;
+    }
+
+    .numpad button:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        text-align: center;
+      }
+      .accounts, .summary {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <nav>
+      <a href="#">🏠 Accueil</a>
+      <a href="#">📆 Mois</a>
+      <a href="#">📊 Récap. annuel</a>
+      <a href="#">⚙️ Paramètres</a>
+    </nav>
+
+    <!-- Comptes -->
+    <div class="accounts">
+      <div class="account-card">
+        <h3>💳 Courant</h3>
+        <p>0€</p>
+      </div>
+      <div class="account-card">
+        <h3>💰 Épargne Deborah</h3>
+        <p>0€</p>
+      </div>
+      <div class="account-card">
+        <h3>💰 Épargne Jordan</h3>
+        <p>0€</p>
+      </div>
+      <div class="account-card">
+        <h3>💰 Épargne Commun</h3>
+        <p>0€</p>
+      </div>
+    </div>
+
+    <!-- Bouton ajouter transaction -->
+    <a href="#" class="add-transaction">➕ Ajouter une transaction</a>
+
+    <!-- Récapitulatif des comptes -->
+    <div class="summary">
+      <div class="summary-card">
+        <h4>Montant total = 0€</h4>
+        <p>Montant initial: 0€</p>
+        <p>Épargne Deborah: 0€</p>
+        <p>Payé avec épargne Deborah: 0€</p>
+      </div>
+      <div class="summary-card">
+        <h4>Montant total = 0€</h4>
+        <p>Montant initial: 0€</p>
+        <p>Épargne Jordan: 0€</p>
+        <p>Payé avec épargne Jordan: 0€</p>
+      </div>
+      <div class="summary-card">
+        <h4>Montant total = 0€</h4>
+        <p>Montant initial: 0€</p>
+        <p>Épargne Commun: 0€</p>
+        <p>Payé avec épargne Commun: 0€</p>
+      </div>
+    </div>
+
+    <!-- Paramètres -->
+    <div class="settings">
+      <h3>Paramètres</h3>
+      <h4>Montants initiaux des comptes d'épargne</h4>
+      <input type="number" placeholder="Épargne Jordan">
+      <input type="number" placeholder="Épargne Deborah">
+      <input type="number" placeholder="Épargne Commun">
+      <button>Enregistrer les montants initiaux</button>
+
+      <h4>Raisons pour Rentrée</h4>
+      <input type="text" placeholder="Nouvelle raison">
+      <button>Ajouter</button>
+
+      <h4>Raisons pour Dépenses fixes</h4>
+      <input type="text" placeholder="Nouvelle raison">
+      <button>Ajouter</button>
+    </div>
+
+    <!-- Formulaire de transaction -->
+    <div class="transaction-form">
+      <button class="close-btn">✖</button>
+      <input type="text" placeholder="Date">
+      <select>
+        <option>Salaire Deborah</option>
+        <option>Reste du mois précédent</option>
+      </select>
+      <select>
+        <option>Rentrée</option>
+        <option>Épargne Deborah</option>
+        <option>Épargne Jordan</option>
+        <option>Épargne Commun</option>
+        <option>Dépenses fixes</option>
+        <option>Courses</option>
+        <option>Extra</option>
+        <option>Cadeau</option>
+        <option>Payé avec épargne Jordan</option>
+        <option>Payé avec épargne Deborah</option>
+        <option>Payé avec épargne Commun</option>
+      </select>
+      <input type="text" placeholder="Raison">
+      <input type="number" placeholder="Montant">
+      <button>✅ Enregistrer</button>
+
+      <!-- Clavier numérique -->
+      <div class="numpad">
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>0</button>
+        <button>,</button>
+        <button>C</button>
+        <button>Fermer</button>
+        <button>Ok</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
